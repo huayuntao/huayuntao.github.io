@@ -1,529 +1,182 @@
 <!DOCTYPE html>
-<html lang="zh-cn" dir="ltr">
-    <head>
-	<meta name="generator" content="Hugo 0.140.2"><meta charset='utf-8'>
-<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="(*^▽^*)">
-<title>个人博客</title>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>化运涛 · 项目</title>
+<meta name="description" content="化运涛：西北工业大学计算机硕士在读，求职 Agent 开发 / 推荐·搜索算法实习。MCP 工具网关、Java 代码风险审查 Agent、快手真实日志上的生成式召回与粗排。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f5bd3'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E5%8C%96%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #1c2230;
+    --muted: #5b6475;
+    --line: #e3e6ec;
+    --accent: #2f5bd3;
+    --accent-soft: #e9effc;
+    --rec: #0f7a5c;
+    --rec-soft: #e3f4ee;
+    --chip: #f0f2f5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12151b;
+      --card: #1a1e26;
+      --text: #e6e9ef;
+      --muted: #9aa3b2;
+      --line: #2a303b;
+      --accent: #7c9cf5;
+      --accent-soft: #232c45;
+      --rec: #5cc9a4;
+      --rec-soft: #1b3129;
+      --chip: #232833;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 56px 24px 40px; }
 
-<link rel='canonical' href='https://huayuntao.github.io/'>
+  header { margin-bottom: 40px; }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 10px; letter-spacing: .02em; }
+  .sub { color: var(--muted); margin: 0 0 14px; }
+  .roles { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .role { padding: 3px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; }
+  .role.agent { background: var(--accent-soft); color: var(--accent); }
+  .role.rec { background: var(--rec-soft); color: var(--rec); }
+  .contact { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 15px; color: var(--muted); }
 
-<link rel="stylesheet" href="/scss/style.min.663803bebe609202d5b39d848f2d7c2dc8b598a2d879efa079fa88893d29c49c.css"><meta property='og:title' content="个人博客">
-<meta property='og:description' content="(*^▽^*)">
-<meta property='og:url' content='https://huayuntao.github.io/'>
-<meta property='og:site_name' content='个人博客'>
-<meta property='og:type' content='website'><meta property='og:updated_time' content=' 2025-01-12T00:00:00&#43;00:00 '/>
-<meta name="twitter:title" content="个人博客">
-<meta name="twitter:description" content="(*^▽^*)"><link rel="alternate" type="application/rss&#43;xml" href="https://huayuntao.github.io/index.xml">
-    <link rel="shortcut icon" href="/favicon.ico" />
+  h2 { font-size: 15px; font-weight: 600; color: var(--muted); letter-spacing: .08em; margin: 0 0 16px; }
 
-    </head>
-    <body class="">
-    <script>
-        (function() {
-            const colorSchemeKey = 'StackColorScheme';
-            if(!localStorage.getItem(colorSchemeKey)){
-                localStorage.setItem(colorSchemeKey, "auto");
-            }
-        })();
-    </script><script>
-    (function() {
-        const colorSchemeKey = 'StackColorScheme';
-        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
-        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 26px 28px 22px;
+    margin-bottom: 22px;
+  }
+  .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .tag { font-size: 13px; font-weight: 600; padding: 1px 10px; border-radius: 6px; margin-right: 10px; vertical-align: 2px; }
+  .tag.agent { background: var(--accent-soft); color: var(--accent); }
+  .tag.rec { background: var(--rec-soft); color: var(--rec); }
+  h3 { display: inline; font-size: 21px; margin: 0; }
+  .repo { font-size: 14px; white-space: nowrap; }
+  .lead { color: var(--muted); margin: 8px 0 18px; }
 
-        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
-            
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+  .metric { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .metric b { display: block; font-size: 24px; line-height: 1.25; font-variant-numeric: tabular-nums; }
+  .agent-card .metric b { color: var(--accent); }
+  .rec-card .metric b { color: var(--rec); }
+  .metric span { font-size: 13px; color: var(--muted); line-height: 1.5; display: block; margin-top: 4px; }
 
-            document.documentElement.dataset.scheme = 'dark';
-        } else {
-            document.documentElement.dataset.scheme = 'light';
-        }
-    })();
-</script>
-<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
-    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
-        <span class="hamburger-box">
-            <span class="hamburger-inner"></span>
-        </span>
-    </button>
+  ul { margin: 0 0 16px; padding-left: 20px; }
+  li { margin: 6px 0; }
+  li strong { font-weight: 600; }
 
-    <header>
-        
-            
-            <figure class="site-avatar">
-                <a href="/">
-                
-                    
-                    
-                    
-                        
-                        <img src="/images/avatar_hu14414775333351926493.png" width="300"
-                            height="300" class="site-logo" loading="lazy" alt="Avatar">
-                    
-                
-                </a>
-                
-                    <span class="emoji">📚</span>
-                
-            </figure>
-            
-        
-        
-        <div class="site-meta">
-            <h1 class="site-name"><a href="/">个人博客</a></h1>
-            <h2 class="site-description">(*^▽^*)</h2>
-        </div>
-    </header><ol class="menu-social">
-            
-                <li>
-                    <a 
-                        href='https://github.com/CaiJimmy/hugo-theme-stack'
-                        target="_blank"
-                        title="GitHub"
-                        rel="me"
-                    >
-                        
-                        
-                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
-</svg>
+  .stack { display: flex; flex-wrap: wrap; gap: 6px; }
+  .stack span { background: var(--chip); color: var(--muted); font-size: 13px; padding: 2px 10px; border-radius: 6px; }
 
+  footer { color: var(--muted); font-size: 14px; text-align: center; margin-top: 36px; }
 
+  @media (max-width: 640px) {
+    .wrap { padding-top: 36px; }
+    h1 { font-size: 28px; }
+    .card { padding: 20px 18px 18px; }
+    .metrics { grid-template-columns: 1fr; }
+    .metric { display: flex; align-items: baseline; gap: 12px; }
+    .metric b { flex: none; white-space: nowrap; font-size: 22px; }
+    .metric span { margin-top: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
 
-                        
-                    </a>
-                </li>
-            
-                <li>
-                    <a 
-                        href='https://twitter.com'
-                        target="_blank"
-                        title="Twitter"
-                        rel="me"
-                    >
-                        
-                        
-                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-twitter" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-  <path d="M22 4.01c-1 .49 -1.98 .689 -3 .99c-1.121 -1.265 -2.783 -1.335 -4.38 -.737s-2.643 2.06 -2.62 3.737v1c-3.245 .083 -6.135 -1.395 -8 -4c0 0 -4.182 7.433 4 11c-1.872 1.247 -3.739 2.088 -6 2c3.308 1.803 6.913 2.423 10.034 1.517c3.58 -1.04 6.522 -3.723 7.651 -7.742a13.84 13.84 0 0 0 .497 -3.753c-.002 -.249 1.51 -2.772 1.818 -4.013z" />
-</svg>
+<header>
+  <h1>化运涛</h1>
+  <p class="sub">西北工业大学 · 计算机科学与技术 · 硕士在读<br>可立即到岗，每周 5 天，实习 6 个月</p>
+  <div class="roles">
+    <span class="role agent">Agent 开发实习</span>
+    <span class="role rec">推荐 / 搜索算法实习</span>
+  </div>
+  <div class="contact">
+    <span>邮箱：<a href="mailto:huayuntao@mail.nwpu.edu.cn">huayuntao@mail.nwpu.edu.cn</a></span>
+    <span>GitHub：<a href="https://github.com/huayuntao">github.com/huayuntao</a></span>
+  </div>
+</header>
 
+<main>
+<h2>项目</h2>
 
-
-                        
-                    </a>
-                </li>
-            
-        </ol><ol class="menu" id="main-menu">
-        
-        
-        
-        <li  class='current' >
-            <a href='/' >
-                
-                
-                
-                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z"/>
-  <polyline points="5 12 3 12 12 3 21 12 19 12" />
-  <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
-  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
-</svg>
-
-
-
-                
-                <span>主页</span>
-            </a>
-        </li>
-        
-        
-        <li >
-            <a href='/%E5%85%B3%E4%BA%8E/' >
-                
-                
-                
-                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-user" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z"/>
-  <circle cx="12" cy="7" r="4" />
-  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
-</svg>
-
-
-
-                
-                <span>关于</span>
-            </a>
-        </li>
-        
-        
-        <li >
-            <a href='/archives/' >
-                
-                
-                
-                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z"/>
-  <rect x="3" y="4" width="18" height="4" rx="2" />
-  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
-  <line x1="10" y1="12" x2="14" y2="12" />
-</svg>
-
-
-
-                
-                <span>Archives</span>
-            </a>
-        </li>
-        
-        
-        <li >
-            <a href='/search/' >
-                
-                
-                
-                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z"/>
-  <circle cx="10" cy="10" r="7" />
-  <line x1="21" y1="21" x2="15" y2="15" />
-</svg>
-
-
-
-                
-                <span>Search</span>
-            </a>
-        </li>
-        
-        
-        <li >
-            <a href='/links/' >
-                
-                
-                
-                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z"/>
-  <path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5" />
-  <path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5" />
-</svg>
-
-
-
-                
-                <span>Links</span>
-            </a>
-        </li>
-        
-        <li class="menu-bottom-section">
-            <ol class="menu">
-
-                
-                    <li id="dark-mode-toggle">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z"/>
-  <circle cx="8" cy="12" r="2" />
-  <rect x="2" y="6" width="20" height="12" rx="6" />
-</svg>
-
-
-
-                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z"/>
-  <circle cx="16" cy="12" r="2" />
-  <rect x="2" y="6" width="20" height="12" rx="6" />
-</svg>
-
-
-
-                        <span>暗色模式</span>
-                    </li>
-                
-            </ol>
-        </li>
-    </ol>
-</aside>
-
-    <aside class="sidebar right-sidebar sticky">
-        
-            
-                <form action="/search/" class="search-form widget" >
-        <p>
-            <label>搜索</label>
-            <input name="keyword" required placeholder="输入关键词..." />
-        
-            <button title="搜索">
-                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z"/>
-  <circle cx="10" cy="10" r="7" />
-  <line x1="21" y1="21" x2="15" y2="15" />
-</svg>
-
-
-
-            </button>
-        </p>
-    </form>
-            
-        
-            
-                <section class="widget archives">
-        <div class="widget-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-infinity" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z"/>
-  <path d="M9.828 9.172a4 4 0 1 0 0 5.656 a10 10 0 0 0 2.172 -2.828a10 10 0 0 1 2.172 -2.828 a4 4 0 1 1 0 5.656a10 10 0 0 1 -2.172 -2.828a10 10 0 0 0 -2.172 -2.828" />
-</svg>
-
-
-
-        </div>
-        <h2 class="widget-title section-title">归档</h2>
-
-        
-        
-        
-        
-        
-        <div class="widget-archive--list">
-            <div class="archives-year">
-                    <a href="/archives/#2025">
-                        
-                            <span class="year">2025</span>
-                            <span class="count">2</span>
-                        
-                    </a> 
-                </div>
-            
-        </div>
-    </section>
-            
-        
-            
-                <section class="widget tagCloud">
-    <div class="widget-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z"/>
-  <line x1="5" y1="9" x2="19" y2="9" />
-  <line x1="5" y1="15" x2="19" y2="15" />
-  <line x1="11" y1="4" x2="7" y2="20" />
-  <line x1="17" y1="4" x2="13" y2="20" />
-</svg>
-
-
-
-    </div>
-    <h2 class="widget-title section-title">分类</h2>
-
-    <div class="tagCloud-tags">
-        
-            <a href="/categories/blog/" class="font_size_2">
-                Blog
-            </a>
-        
-    </div>
+<section class="card agent-card">
+  <div class="card-head">
+    <div><span class="tag agent">Agent</span><h3>MCP 工具网关：让 Agent 按需发现和调用工具</h3></div>
+    <a class="repo" href="https://github.com/huayuntao/mcp-tool-router">代码与实验报告 →</a>
+  </div>
+  <p class="lead">工具一多，全部塞进上下文既贵又占窗口。把 525 个工具收敛为 search_tools / call_tool 两个元工具，Agent 先检索、再调用。</p>
+  <div class="metrics">
+    <div class="metric"><b>419 token</b><span>每轮工具定义（原 10.7 万）</span></div>
+    <div class="metric"><b>22 倍</b><span>多轮 Agent 评测输入 token 减少，工具召回无显著下降</span></div>
+    <div class="metric"><b>−72%</b><span>“万能描述”抢排名攻击的成功率，正常工具 0 误拦</span></div>
+  </div>
+  <ul>
+    <li><strong>检索</strong>：BM25 + 向量混合召回、RRF 融合、交叉编码器重排；从 Agent 轨迹发现常写错服务器名，加名称纠正后 unknown_tool 从 13 次降为 0。</li>
+    <li><strong>Agent 安全</strong>：规则扫描 + LLM 复核 + 哈希锁定，防工具投毒与 rug pull（28/28 检出）；新增上架时的检索暴露度审计。</li>
+    <li><strong>后端工程</strong>：Spring Boot 网关实现鉴权、按调用方限流、熔断、异步审计与 Prometheus 监控；压测定位单卡 GPU 重排瓶颈，三级降级使过载时 Recall@5 从 0.23 回升到 0.45。</li>
+  </ul>
+  <div class="stack"><span>Python</span><span>Java / Spring Boot</span><span>MCP</span><span>FastAPI</span><span>Qwen3-Embedding</span><span>bge-reranker</span><span>Prometheus</span></div>
 </section>
 
-            
-        
-            
-                <section class="widget tagCloud">
-    <div class="widget-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-tag" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z"/>
-  <path d="M11 3L20 12a1.5 1.5 0 0 1 0 2L14 20a1.5 1.5 0 0 1 -2 0L3 11v-4a4 4 0 0 1 4 -4h4" />
-  <circle cx="9" cy="9" r="2" />
-</svg>
-
-
-
-    </div>
-    <h2 class="widget-title section-title">标签云</h2>
-
-    <div class="tagCloud-tags">
-        
-    </div>
+<section class="card agent-card">
+  <div class="card-head">
+    <div><span class="tag agent">Agent</span><h3>Java 代码风险审查 Agent</h3></div>
+    <a class="repo" href="https://github.com/huayuntao/java-risk-agent">代码与实验报告 →</a>
+  </div>
+  <p class="lead">找出 Spring Boot 后端里事务、并发、缓存一类线上才暴露的问题：规则召回 → 检测 Agent（只读工具）→ 证据校验防幻觉 → 验证 Agent 复核。</p>
+  <div class="metrics">
+    <div class="metric"><b>0.65 → 1.00</b><span>63 条候选上的精确率</span></div>
+    <div class="metric"><b>89%</b><span>202 个构造 PR 上的检出率，每个 PR ¥0.0085</span></div>
+    <div class="metric"><b>76 个</b><span>98 个 GitHub 公开 Spring Boot 项目中检出的问题</span></div>
+  </div>
+  <ul>
+    <li><strong>PR 增量审查</strong>：只审 diff、只报这次改动引入的问题，结果以 SARIF 接入 GitHub 代码扫描。</li>
+    <li><strong>后端风险规则</strong>：事务自调用失效、先查后插竞态（重复下单）、Redis Stream ACK 用错 key、ThreadLocal 未清理等 6 类。</li>
+    <li><strong>召回评测与规则沉淀</strong>：变异测试中规则外 0/47、自由扫描找回 43/47；再由 LLM 把 Agent 的发现合成可审查的 JSON 规则，没见过的注入点上召回 97%，98 个库复扫 6 秒、零 API 费用。</li>
+  </ul>
+  <div class="stack"><span>Python</span><span>tree-sitter</span><span>多 Agent</span><span>Function Calling</span><span>DeepSeek</span><span>GitHub Actions / SARIF</span></div>
 </section>
-            
-        
-    </aside>
 
+<section class="card rec-card">
+  <div class="card-head">
+    <div><span class="tag rec">推荐</span><h3>快手真实日志上的生成式召回与粗排</h3></div>
+    <a class="repo" href="https://github.com/huayuntao/genrec-kuairec">代码与实验报告 →</a>
+  </div>
+  <p class="lead">在 KuaiRecV2 真实曝光日志上做语义 ID（SID）生成式召回，物料侧只用 SID 和多模态向量、不用 ID；再从 bad case 出发做召回融合与粗排。</p>
+  <div class="metrics">
+    <div class="metric"><b>+55%</b><span>HR@50 比多路配额合并高（次日协议滚动 4 天，95% 置信区间 53%～58%）</span></div>
+    <div class="metric"><b>+81%</b><span>官方协议 HR@50，0.042 → 0.077</span></div>
+    <div class="metric"><b>22 ms</b><span>业务约束解码单请求 p99，HR@10 +14%</span></div>
+  </div>
+  <ul>
+    <li><strong>业务约束解码</strong>：GPU 前缀树只含当天 272 万物料池，用“子树计数 − 屏蔽计数”按用户剪掉已看和负反馈物料，无需逐用户建树。</li>
+    <li><strong>次日上线评测与冷启动</strong>：“天级训练、次日服务”协议下发现模型对当天新视频 0 命中；用 SID 首层兴趣簇 + 实时热度做新视频通道，新视频命中率比实时热度高 57%。</li>
+    <li><strong>bad case 驱动的召回融合与粗排</strong>：定位生成式未命中的 98% 来自模型打分而非 beam 剪枝，且与双塔互补；四路召回（生成式 / 双塔 / 分钟级实时热门 / 新视频）取并集，1.2 万参数的粗排按模型分、兴趣簇匹配和实时统计重排，单线程 CPU p99 0.5 ms。</li>
+  </ul>
+  <div class="stack"><span>PyTorch</span><span>Transformer</span><span>语义 ID</span><span>约束 beam search</span><span>双塔召回</span><span>粗排</span><span>PLE / MMoE</span></div>
+</section>
+</main>
 
-            <main class="main full-width">
-    
-    
-    
-    
+<footer>每个仓库的 README 里有完整做法、实验设置、对照和局限。</footer>
 
-    <section class="article-list">
-        
-            
-<article class="">
-    <header class="article-header">
-
-    <div class="article-details">
-    
-    <header class="article-category">
-        
-            <a href="/categories/blog/" style="background-color: #2a9d8f; color: #fff;">
-                Blog
-            </a>
-        
-    </header>
-    
-
-    <div class="article-title-wrapper">
-        <h2 class="article-title">
-            <a href="/p/tmp/">tmp</a>
-        </h2>
-    
-        
-    </div>
-
-    
-    
-    
-    
-    <footer class="article-time">
-        
-            <div>
-                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z"/>
-  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
-  <circle cx="18" cy="18" r="4" />
-  <path d="M15 3v4" />
-  <path d="M7 3v4" />
-  <path d="M3 11h16" />
-  <path d="M18 16.496v1.504l1 1" />
-</svg>
-                <time class="article-time--published">Jan 12, 2025</time>
-            </div>
-        
-
-        
-            <div>
-                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z"/>
-  <circle cx="12" cy="12" r="9" />
-  <polyline points="12 7 12 12 15 15" />
-</svg>
-
-
-
-                <time class="article-time--reading">
-                    阅读时长: 1 分钟
-                </time>
-            </div>
-        
-    </footer>
-    
-
-    
 </div>
-
-</header>
-</article>
-        
-            
-<article class="">
-    <header class="article-header">
-
-    <div class="article-details">
-    
-    <header class="article-category">
-        
-            <a href="/categories/blog/" style="background-color: #2a9d8f; color: #fff;">
-                Blog
-            </a>
-        
-    </header>
-    
-
-    <div class="article-title-wrapper">
-        <h2 class="article-title">
-            <a href="/p/%E7%9F%A5%E8%AF%86%E6%95%B4%E7%90%86/">知识整理</a>
-        </h2>
-    
-        
-    </div>
-
-    
-    
-    
-    
-    <footer class="article-time">
-        
-            <div>
-                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z"/>
-  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
-  <circle cx="18" cy="18" r="4" />
-  <path d="M15 3v4" />
-  <path d="M7 3v4" />
-  <path d="M3 11h16" />
-  <path d="M18 16.496v1.504l1 1" />
-</svg>
-                <time class="article-time--published">Jan 12, 2025</time>
-            </div>
-        
-
-        
-            <div>
-                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z"/>
-  <circle cx="12" cy="12" r="9" />
-  <polyline points="12 7 12 12 15 15" />
-</svg>
-
-
-
-                <time class="article-time--reading">
-                    阅读时长: 3 分钟
-                </time>
-            </div>
-        
-    </footer>
-    
-
-    
-</div>
-
-</header>
-</article>
-        
-    </section>
-<footer class="site-footer">
-    <section class="copyright">
-        &copy; 
-        
-            2020 - 
-        
-        2025 Husky
-    </section>
-    
-    <section class="powerby">
-        使用 <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> 构建 <br />
-        主题 <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="3.29.0">Stack</a></b> 由 <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a> 设计
-    </section>
-</footer>
-
-            </main>
-        </div>
-        <script 
-                src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
-                
-                >
-            </script><script type="text/javascript" src="/ts/main.1e9a3bafd846ced4c345d084b355fb8c7bae75701c338f8a1f8a82c780137826.js" defer></script>
-<script>
-    (function () {
-        const customFont = document.createElement('link');
-        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
-
-        customFont.type = "text/css";
-        customFont.rel = "stylesheet";
-
-        document.head.appendChild(customFont);
-    }());
-</script>
-
-    </body>
+</body>
 </html>
